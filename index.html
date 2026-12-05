@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f1ec">
+  <meta name="description" content="A little world for slow-burn romance, honest conversations, and getting closer at your own pace.">
+  <title>mira — a little closer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='13' fill='%23ca8481'/%3E%3Ctext x='12' y='29' font-family='Georgia' font-size='29' fill='white'%3Em%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <a class="wordmark" href="#" aria-label="Mira home"><span class="brand-mark">m<span>✳</span></span><span class="brand-name">mira</span></a>
+      <div class="sidebar-label">YOUR LITTLE WORLD</div>
+      <nav class="nav-list">
+        <button class="nav-item active" data-view="story"><span class="nav-icon">◷</span><span>Our story</span><span class="nav-dot"></span></button>
+        <button class="nav-item" data-view="dates"><span class="nav-icon">✳</span><span>Plan a date</span></button>
+        <button class="nav-item" data-view="keepsakes"><span class="nav-icon">♡</span><span>Little keepsakes</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="privacy-card"><span class="privacy-lock">♧</span><div><strong>Your space, your pace</strong><small>Private by design</small></div><span class="privacy-chevron">›</span></div>
+        <button class="profile-link" id="profileButton"><span class="mini-avatar">M</span><span><strong>Mira, 26</strong><small>Your virtual companion</small></span><span class="profile-more">···</span></button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark">m<span>✳</span></span><span class="brand-name">mira</span></div>
+        <div class="breadcrumb"><span>YOUR STORY</span><b>/</b><strong id="topChapter">A softer kind of something</strong></div>
+        <div class="top-actions"><span class="online-status"><i></i> Here with you</span><button class="icon-button" id="settingsButton" aria-label="Settings">⚙</button></div>
+      </header>
+
+      <section class="story-layout" id="storyView">
+        <div class="conversation-column">
+          <div class="chapter-heading"><div class="eyebrow" id="dayLabel">TUESDAY · EVENING</div><h1 id="chapterTitle">The little things</h1><p id="chapterSubtitle">Sometimes a good evening starts with a small question.</p></div>
+          <div class="conversation" id="conversation" aria-live="polite">
+            <div class="date-divider"><span>TONIGHT, 8:42 PM</span></div>
+            <article class="message-row mira-message"><div class="message-avatar">M</div><div class="message-content"><span class="sender">Mira <span>· just now</span></span><div class="bubble">Hey, you. I made tea and accidentally made enough for two. Want to keep me company while it cools? <span class="bubble-sparkle">✦</span></div></div></article>
+          </div>
+          <section class="choice-area" aria-label="Choose your reply"><div class="choice-label"><span>YOUR TURN</span><span class="choice-hint">There’s no wrong answer</span></div><div class="choice-list" id="choiceList"></div></section>
+          <form class="composer" id="composer"><span class="composer-sparkle">✧</span><input id="messageInput" autocomplete="off" maxlength="180" placeholder="Or say it in your own words…" aria-label="Write a message"><button type="submit" aria-label="Send message">↑</button></form>
+          <div class="disclaimer">Mira is a fictional AI companion. Take what feels good, leave what doesn’t.</div>
+        </div>
+
+        <aside class="right-rail">
+          <section class="connection-card">
+            <div class="card-head"><span>THE TWO OF US</span><button class="more-button" id="connectionInfo" aria-label="About connection">···</button></div>
+            <div class="connection-label"><span class="heart-icon">♥</span><span id="relationshipLabel">A new beginning</span><span class="connection-spark">✦</span></div>
+            <div class="progress-track"><div class="progress-fill" id="relationshipProgress"></div><span class="progress-heart">♡</span></div>
+            <div class="progress-caption"><span>Just met</span><span id="nextMilestone">Getting to know you</span></div>
+            <div class="stats-list">
+              <div class="stat-row"><span class="stat-icon blush">♡</span><span class="stat-name">Affection</span><div class="stat-track"><i id="affectionBar"></i></div><b id="affectionValue">12</b></div>
+              <div class="stat-row"><span class="stat-icon gold">✦</span><span class="stat-name">Trust</span><div class="stat-track"><i id="trustBar"></i></div><b id="trustValue">18</b></div>
+              <div class="stat-row"><span class="stat-icon lilac">⌁</span><span class="stat-name">Chemistry</span><div class="stat-track"><i id="chemistryBar"></i></div><b id="chemistryValue">10</b></div>
+              <div class="stat-row"><span class="stat-icon blush">☼</span><span class="stat-name">Closeness</span><div class="stat-track"><i id="intimacyBar"></i></div><b id="intimacyValue">0</b></div>
+            </div>
+            <div class="card-footnote"><span>♡</span> Closeness grows when it feels right for both of you.</div>
+          </section>
+
+          <section class="mira-card">
+            <div class="portrait-wrap">
+              <div class="portrait-glow"></div>
+              <svg class="portrait" viewBox="0 0 220 205" role="img" aria-label="Illustration of Mira, with warm brown skin and dark wavy hair">
+                <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f5d9c9"/><stop offset="1" stop-color="#ead1d9"/></linearGradient><linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d89a78"/><stop offset="1" stop-color="#b96e5c"/></linearGradient><linearGradient id="hair" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#302128"/><stop offset="1" stop-color="#59343a"/></linearGradient></defs>
+                <rect width="220" height="205" rx="18" fill="url(#bg)"/><circle cx="177" cy="36" r="22" fill="#fff7e6" opacity=".55"/><path d="M23 205c4-37 34-56 87-56s83 19 87 56" fill="#a96563"/><path d="M61 94C49 48 78 17 111 19c41 2 56 34 47 77l-8 43H67z" fill="url(#hair)"/><path d="M76 78c0-27 13-43 35-43 24 0 36 17 36 44v34c0 25-16 42-37 42S76 138 76 113z" fill="url(#skin)"/><path d="M72 85c-14-29-2-58 17-64 4 14 26 19 53 14 3 19 13 27 16 47l8-10c6-40-16-67-49-69-30-2-59 13-62 49-1 14 5 28 11 36z" fill="url(#hair)"/><path d="M73 80c-11 13-7 39 3 48l-4-31zm77-7c13 10 13 30 3 43l1-29z" fill="#49303a"/><path d="M91 99q7-6 14 0m17 0q7-6 14 0" fill="none" stroke="#50323a" stroke-width="2.3" stroke-linecap="round"/><circle cx="99" cy="103" r="1.7" fill="#35252b"/><circle cx="129" cy="103" r="1.7" fill="#35252b"/><path d="M108 121q5 3 10 0" fill="none" stroke="#995747" stroke-width="1.8" stroke-linecap="round"/><path d="M98 133q11 8 23 0" fill="none" stroke="#914f53" stroke-width="2" stroke-linecap="round"/><path d="M71 83q-12 8-7 24m93-22q10 8 6 22" fill="none" stroke="#3b2932" stroke-width="5" stroke-linecap="round"/><path d="M91 155l19 13 20-13 12 50H79z" fill="#fff1e9"/><path d="M105 168h10l4 37h-18z" fill="#d68a7b"/><circle cx="85" cy="120" r="4" fill="#e6b968"/><circle cx="144" cy="120" r="4" fill="#e6b968"/>
+              </svg>
+              <span class="portrait-status"><i></i> A little daydreamy</span>
+            </div>
+            <div class="mira-info"><div class="mira-name-line"><h2>Mira</h2><span class="age-pill">26</span><span class="verified">✦</span></div><p>Bookshop wanderer · amateur baker<br>Believes in the long way home.</p><div class="mira-tags"><span>Thoughtful</span><span>Playful</span><span>She / her</span></div></div>
+          </section>
+
+          <section class="pace-card"><div class="pace-head"><span class="pace-icon">♡</span><div><strong>Your pace matters</strong><small>Choose the feeling of this story</small></div></div><div class="pace-options" id="paceOptions"><button class="pace-option selected" data-pace="gentle">Gentle</button><button class="pace-option" data-pace="flirty">Flirty</button><button class="pace-option" data-pace="affectionate">Close</button></div><div class="pace-note" id="paceNote">Slow-burn, tender, no pressure.</div></section>
+        </aside>
+      </section>
+
+      <section class="secondary-view hidden" id="datesView"><div class="secondary-heading"><div class="eyebrow">A LITTLE TIME TOGETHER</div><h1>Pick a kind of evening</h1><p>Choose the mood. Mira will meet you there.</p></div><div class="date-grid" id="dateGrid"></div></section>
+      <section class="secondary-view hidden" id="keepsakesView"><div class="secondary-heading"><div class="eyebrow">THE MOMENTS THAT STAY</div><h1>Little keepsakes</h1><p>A scrapbook of your story, one sweet detail at a time.</p></div><div class="keepsake-list" id="keepsakeList"></div></section>
+    </main>
+  </div>
+  <nav class="mobile-nav" aria-label="Main navigation"><button class="mobile-nav-item active" data-view="story"><span>◷</span>Story</button><button class="mobile-nav-item" data-view="dates"><span>✳</span>Dates</button><button class="mobile-nav-item" data-view="keepsakes"><span>♡</span>Keepsakes</button></nav>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="modal-backdrop hidden" id="modalBackdrop"><section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" id="modalClose" aria-label="Close">×</button><span class="modal-icon">✳</span><h2 id="modalTitle">A little note</h2><p id="modalText"></p><button class="modal-confirm" id="modalConfirm">Got it</button></section></div>
+  <script src="app.js"></script>
+</body>
+</html>
