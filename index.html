@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#101114" />
+  <title>mira — your private creative space</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="mira home"><span class="brand-mark">m</span><span>mira</span></a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-page="studio"><span class="nav-icon">◈</span> Outfit studio</button>
+        <button class="nav-item" data-page="companions"><span class="nav-icon">♡</span> Companions</button>
+        <button class="nav-item" data-page="chat"><span class="nav-icon">▤</span> Chat space <span class="nav-dot"></span></button>
+      </nav>
+      <div class="workspace-label library-label">YOUR LIBRARY</div>
+      <nav class="main-nav">
+        <button class="nav-item" data-page="gallery"><span class="nav-icon">▦</span> My gallery</button>
+        <button class="nav-item" data-page="presets"><span class="nav-icon">✳</span> Presets</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="privacy-card"><div class="privacy-top"><span class="privacy-icon">✦</span><span>Just for you</span></div><p>Your creations stay private. Your space, your rules.</p><button class="privacy-link" data-page="settings">Privacy &amp; safety <span>↗</span></button></div>
+        <button class="profile-button" data-page="settings"><span class="profile-avatar">A</span><span class="profile-copy"><b>Alex Morgan</b><small>Personal space</small></span><span class="more-dots">···</span></button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuToggle" aria-label="Open menu">☰</button>
+        <div class="breadcrumbs"><span>Workspace</span><i>/</i><b id="crumbTitle">Outfit studio</b></div>
+        <div class="top-actions"><span class="private-pill"><span></span> Private session</span><button class="icon-button" aria-label="Notifications">♧<span class="notification-dot"></span></button><span class="top-avatar">A</span></div>
+      </header>
+      <section id="pageContent" class="page-content"></section>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <div class="modal-backdrop" id="ageGate" aria-modal="true" role="dialog" aria-labelledby="ageTitle">
+    <div class="age-modal"><div class="age-symbol">m</div><div class="eyebrow">A SPACE MADE FOR YOU</div><h2 id="ageTitle">Before we begin</h2><p>mira is an imaginative space for adults. Please confirm that you’re 18 or older to continue.</p><label class="check-row"><input type="checkbox" id="ageCheck"><span>I confirm that I am at least 18 years old.</span></label><div class="modal-actions"><button class="button-primary" id="ageContinue" disabled>Enter mira <span>→</span></button><button class="button-quiet" id="ageExit">I’m not 18 yet</button></div><small>By continuing, you agree to use this private demo responsibly.</small></div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
