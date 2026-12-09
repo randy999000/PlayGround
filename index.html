@@ -55,7 +55,7 @@
               <div class="composer-foot"><span><span class="tiny-lock">⌑</span> Your conversations are private</span><span>AI companion · Always here to listen</span></div>
             </section>
             <aside class="right-rail">
-              <div class="profile-card"><div class="portrait"><img id="profilePortrait" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=700&h=500&q=90" alt="Mira portrait"><div class="portrait-gradient"></div><span class="portrait-chip"><span class="status-pulse"></span> ONLINE NOW</span><button class="portrait-menu" id="portraitMenu">···</button><div class="portrait-name"><span>YOUR COMPANION</span><h2 id="profileName">Mira</h2><p>Curious soul · Book lover · 24</p></div></div><div class="profile-details"><div class="connection-label"><span>✧</span><span>YOUR CONNECTION</span><strong>Growing beautifully</strong></div><div class="connection-meter"><span></span></div><div class="connection-foot"><span>Day 12 together</span><span>62% <i>↗</i></span></div><div class="profile-chips"><span>Thoughtful</span><span>Playful</span><span>Creative</span></div><button class="outline-button" id="viewProfile">View Mira's profile <span>↗</span></button></div></div>
+              <div class="profile-card"><div class="portrait"><img id="profilePortrait" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=700&h=500&q=90" alt="Mira portrait"><div class="portrait-gradient"></div><span class="portrait-chip"><span class="status-pulse"></span> ONLINE NOW</span><button class="portrait-menu" id="portraitMenu">···</button><div class="portrait-name"><span>YOUR COMPANION</span><h2 id="profileName">Mira</h2><p id="portraitDescriptor">Curious soul · Book lover · 24</p></div></div><div class="profile-details"><div class="connection-label"><span>✧</span><span>YOUR CONNECTION</span><strong>Growing beautifully</strong></div><div class="connection-meter"><span></span></div><div class="connection-foot"><span>Day 12 together</span><span>62% <i>↗</i></span></div><div class="profile-chips" id="profileChips"><span>Thoughtful</span><span>Playful</span><span>Creative</span></div><button class="outline-button" id="viewProfile">View Mira's profile <span>↗</span></button></div></div>
               <div class="memory-card"><div class="memory-head"><span class="memory-icon">✦</span><span>RECENT MEMORY</span><button id="memoryMore">···</button></div><p>“You said rainy days feel like the world is giving us permission to slow down.”</p><span class="memory-date">Saved yesterday · <button id="memoryEdit">Edit</button></span></div>
               <button class="safety-link" id="safetyButton"><span>♡</span> Your boundaries & safety <span>↗</span></button>
             </aside>
@@ -69,7 +69,8 @@
   </div>
   <div class="toast" id="toast" role="status"></div>
   <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true"><div class="modal" role="dialog" aria-modal="true"><button class="modal-close" id="modalClose">×</button><div id="modalContent"></div></div></div>
-  <input type="file" id="photoUpload" accept="image/*" hidden>
+  <input type="file" id="photoUpload" accept="image/jpeg,image/png,image/webp" hidden>
+  <input type="file" id="creatorPhotoUpload" accept="image/jpeg,image/png,image/webp" hidden>
   <script src="app.js"></script>
 </body>
 </html>
