@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101016">
+  <title>muse — your world, together</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23ed9dbb'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Arial' font-size='38' font-weight='700' fill='%23281c28'%3Em%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#home" aria-label="muse home"><span class="brand-mark">m</span><span>muse<span class="brand-dot">.</span></span></a>
+      <div class="workspace-label">YOUR SPACE</div>
+      <nav class="primary-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="chat"><span class="nav-icon">◉</span><span>Chat</span><span class="nav-badge">2</span></button>
+        <button class="nav-item" data-view="studio"><span class="nav-icon">✧</span><span>Style studio</span></button>
+        <button class="nav-item" data-view="create"><span class="nav-icon">♡</span><span>Create companion</span></button>
+        <button class="nav-item" data-view="gallery"><span class="nav-icon">▦</span><span>Your gallery</span></button>
+      </nav>
+      <div class="sidebar-divider"></div>
+      <div class="workspace-label companion-heading">YOUR COMPANIONS <button id="addCompanion" class="tiny-plus" aria-label="Add companion">+</button></div>
+      <div id="companionList" class="companion-list"></div>
+      <div class="sidebar-bottom">
+        <div class="privacy-card"><span class="privacy-icon">✦</span><div><strong>Your private space</strong><small>Only you can see your chats</small></div><span class="lock">⌑</span></div>
+        <button class="profile-button" id="profileButton"><span class="user-avatar">J</span><span class="profile-copy"><strong>Jamie Parker</strong><small>Personal space</small></span><span class="more">···</span></button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark">m</span><span>muse<span class="brand-dot">.</span></span></div>
+        <div class="breadcrumb"><span>YOUR SPACE</span><b>/</b><strong id="pageLabel">Chat</strong></div>
+        <div class="top-actions"><button class="icon-button" id="searchButton" title="Search">⌕</button><button class="icon-button notification" title="Notifications">♧<i></i></button><button class="upgrade-button" id="upgradeButton"><span>✦</span> Upgrade <span class="arrow">↗</span></button></div>
+      </header>
+      <div class="view-wrap">
+        <section class="view active" id="chatView">
+          <div class="page-heading"><div><div class="eyebrow"><span class="live-dot"></span> YOUR MOMENT, TOGETHER</div><h1>Good evening, Jamie <span class="wave">✦</span></h1><p>A little company goes a long way.</p></div><button class="soft-button" id="newChat"><span>＋</span> New conversation</button></div>
+          <div class="chat-layout">
+            <section class="chat-card">
+              <div class="chat-topline"><div class="active-person"><div class="avatar-wrap"><img id="chatAvatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&h=120&q=85" alt="Mira"><span class="online-dot"></span></div><div><div class="person-name"><strong id="chatName">Mira</strong><span class="verified">✦</span></div><span class="person-status"><span class="status-pulse"></span> Here with you</span></div></div><div class="chat-tools"><button class="round-tool" id="branchButton" title="Branch conversation">⌘</button><button class="round-tool" id="chatMenu" title="More options">···</button></div></div>
+              <div class="chat-mood"><span class="mood-spark">✦</span><span id="moodLabel">In a soft, thoughtful mood</span><button id="changeMood">Change mood <span>⌄</span></button></div>
+              <div class="messages" id="messages">
+                <div class="day-divider"><span>Today · 8:42 PM</span></div>
+                <div class="message-row companion-message"><img class="message-avatar" id="messageAvatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=80&h=80&q=80" alt=""><div><div class="bubble">Hey Jamie. I was just thinking about that little bookstore you told me about. Did you ever find the poetry section? <span class="message-time">8:42 PM</span></div><button class="regenerate">↻ Regenerate</button></div></div>
+                <div class="message-row user-message"><div class="bubble">I did! And I found a collection I think you'd love. The cover is so pretty, too.</div><span class="message-time">8:45 PM <span class="read-check">✓✓</span></span></div>
+                <div class="message-row companion-message"><img class="message-avatar" id="messageAvatar2" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=80&h=80&q=80" alt=""><div><div class="bubble">That sounds exactly like the kind of thing I'd get lost in. Tell me what it's called? Maybe we can read a few lines together tonight. <span class="message-time">8:46 PM</span></div><button class="regenerate">↻ Regenerate</button></div></div>
+              </div>
+              <div class="suggestion-row"><button class="suggestion">Tell her about the book <span>↗</span></button><button class="suggestion">Ask about her day <span>↗</span></button><button class="suggestion">Send a little surprise <span>✧</span></button></div>
+              <form class="composer" id="chatForm"><button type="button" class="composer-add" id="attachButton" title="Add to chat">＋</button><input id="chatInput" placeholder="Write something to Mira..." autocomplete="off"><button type="button" class="composer-image" id="imageButton" title="Create an image">▧</button><button type="submit" class="send-button" aria-label="Send message">↑</button></form>
+              <div class="composer-foot"><span><span class="tiny-lock">⌑</span> Your conversations are private</span><span>AI companion · Always here to listen</span></div>
+            </section>
+            <aside class="right-rail">
+              <div class="profile-card"><div class="portrait"><img id="profilePortrait" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=700&h=500&q=90" alt="Mira portrait"><div class="portrait-gradient"></div><span class="portrait-chip"><span class="status-pulse"></span> ONLINE NOW</span><button class="portrait-menu" id="portraitMenu">···</button><div class="portrait-name"><span>YOUR COMPANION</span><h2 id="profileName">Mira</h2><p>Curious soul · Book lover · 24</p></div></div><div class="profile-details"><div class="connection-label"><span>✧</span><span>YOUR CONNECTION</span><strong>Growing beautifully</strong></div><div class="connection-meter"><span></span></div><div class="connection-foot"><span>Day 12 together</span><span>62% <i>↗</i></span></div><div class="profile-chips"><span>Thoughtful</span><span>Playful</span><span>Creative</span></div><button class="outline-button" id="viewProfile">View Mira's profile <span>↗</span></button></div></div>
+              <div class="memory-card"><div class="memory-head"><span class="memory-icon">✦</span><span>RECENT MEMORY</span><button id="memoryMore">···</button></div><p>“You said rainy days feel like the world is giving us permission to slow down.”</p><span class="memory-date">Saved yesterday · <button id="memoryEdit">Edit</button></span></div>
+              <button class="safety-link" id="safetyButton"><span>♡</span> Your boundaries & safety <span>↗</span></button>
+            </aside>
+          </div>
+        </section>
+        <section class="view" id="studioView"></section>
+        <section class="view" id="createView"></section>
+        <section class="view" id="galleryView"></section>
+      </div>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true"><div class="modal" role="dialog" aria-modal="true"><button class="modal-close" id="modalClose">×</button><div id="modalContent"></div></div></div>
+  <input type="file" id="photoUpload" accept="image/*" hidden>
+  <script src="app.js"></script>
+</body>
+</html>
